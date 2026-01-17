@@ -1,0 +1,14 @@
+:root {
+  --primary: #004225;
+  --secondary: #FFB000;
+  --gray: #868989;
+  --light: #fff;
+  --semiDark: #141414;
+  --dark: #000;
+  --primary-filter: invert(16%) sepia(63%) saturate(1627%) hue-rotate(129deg) brightness(96%) contrast(105%);
+  --secondary-filter: invert(75%) sepia(59%) saturate(3508%) hue-rotate(1deg) brightness(103%) contrast(109%);
+  --light-filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7461%) hue-rotate(45deg) brightness(97%) contrast(100%);
+  --dark-filter: invert(0%) sepia(4%) saturate(7500%) hue-rotate(159deg) brightness(102%) contrast(104%);
+  --danger-filter: invert(20%) sepia(100%) saturate(4202%) hue-rotate(10deg) brightness(95%) contrast(101%);
+  --gray-filter: invert(82%) sepia(0%) saturate(3997%) hue-rotate(222deg) brightness(83%) contrast(121%);
+}

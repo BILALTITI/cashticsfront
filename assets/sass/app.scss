@@ -1,0 +1,327 @@
+@import "var";
+@import "reset";
+@import "util";
+@import "animations";
+
+input,
+select,
+textarea {
+  &:focus {
+    outline: none;
+  }
+}
+
+.swiper-wrapper {
+  padding-bottom: 30px !important;
+  padding-top: 0px !important;
+
+  .swiper-slide {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    overflow: hidden !important;
+  }
+}
+.swiper-button-next,
+.swiper-button-prev {
+  width: 50px;
+  height: 50px;
+  background-color: var(--primary);
+  border: 1px solid rgba($color: #5c3c2d, $alpha: 1);
+  top: unset !important;
+  transform: translateY(0px) !important;
+  border-radius: 4px;
+  overflow: hidden;
+  bottom: 0px;
+
+  &::after,
+  &::before {
+    content: "" !important;
+    position: absolute !important;
+    width: 100% !important;
+    height: 100% !important;
+    top: 0px !important;
+    left: 0px !important;
+  }
+
+  &::after {
+    background: url("/img/slide_arrow.svg") center / 50% 50% no-repeat !important;
+    // filter: var(--light);
+  }
+
+  &::before {
+    background-color: var(--light);
+    transform: scale(0);
+    transition: all 0.2s linear;
+  }
+
+  &:hover {
+    &::after {
+      filter: var(--primary-filter) !important;
+    }
+
+    &::before {
+      transform: scale(1);
+    }
+  }
+}
+
+.swiper-button-prev {
+  right: calc(50% - 55px) !important;
+}
+
+.swiper-button-next {
+  left: calc(50% - 55px) !important;
+}
+
+.swiper-button-prev::after {
+  transform: rotate(180deg);
+}
+
+.swiper-pagination {
+  position: relative;
+  top: unset;
+  left: unset;
+  right: unset;
+  gap: 7px;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 10px;
+}
+
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: rgba($color: #fff, $alpha: 0.4);
+  transition: all 0.3s linear;
+  border-radius: 0px !important;
+
+  &:last-child {
+    margin: 0px !important;
+  }
+
+  &.swiper-pagination-bullet-active,
+  &:hover {
+    background: var(--light) !important;
+    opacity: 1 !important;
+    animation: spin 2s linear infinite;
+  }
+}
+
+.swiper {
+  width: 100% !important;
+}
+
+.border-contain {
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+
+  span {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+  }
+
+  .border-top {
+    border-top: 1px dashed var(--secondary);
+    top: 0px;
+    left: 0px;
+    width: 0px;
+    transition: width 0.3s linear;
+    opacity: 0;
+  }
+  .border-bottom {
+    border-bottom: 1px dashed var(--secondary);
+    bottom: 0px;
+    right: 0px;
+    width: 0px;
+    transition: width 0.3s linear;
+    transition-delay: 0.6s;
+    opacity: 0;
+  }
+
+  .border-right {
+    border-right: 1px dashed var(--secondary);
+    top: 0px;
+    right: 0px;
+    height: 0px;
+    transition: height 0.3s linear;
+    transition-delay: 0.3s;
+    opacity: 0;
+  }
+
+  .border-left {
+    border-left: 1px dashed var(--secondary);
+    bottom: 0px;
+    left: 0px;
+    height: 0px;
+    opacity: 0;
+    transition: height 0.3s linear;
+    transition-delay: 0.9s;
+  }
+}
+
+.lab {
+  .list-contain-data li {
+    padding-right: 30px;
+    position: relative;
+    z-index: 9;
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: url("/img/icons/check.svg") center / contain no-repeat;
+      top: 3px;
+      right: 0px;
+      z-index: -1;
+      filter: var(--secondary-filter);
+    }
+  }
+
+  .image-content {
+    overflow: hidden;
+  }
+}
+
+.single-services {
+  .list li {
+    padding-right: 25px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: var(--primary);
+      top: 8px;
+      border-radius: 50%;
+      right: 0;
+      z-index: -1;
+      animation: spinner 0.5s linear infinite;
+    }
+  }
+}
+
+.icon-rotate {
+  animation: spin 3s linear infinite;
+}
+
+.all-services {
+  li {
+    &::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: url("/img/logo/cubic_icon.svg") center / contain no-repeat;
+      top: 5px;
+      right: 0;
+      z-index: -1;
+      animation: spin 3s linear infinite alternate;
+    }
+  }
+}
+
+@media (max-width: 999px) {
+  .swiper-wrapper {
+    padding-bottom: 20px !important;
+  }
+}
+input[type="tel"] {
+  direction: rtl;
+}
+.video_preview {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  width: 100%;
+  height: 100%;
+  .overlay_video {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+}
+.fancybox__backdrop {
+  background-color: rgb(8 10 27 / 70%) !important;
+  backdrop-filter: blur(3px);
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[dir="ltr"] {
+  .swiper-button-prev {
+    right: calc(50% - 70px);
+    left: unset;
+  }
+}
+
+input[type="date"] {
+  padding-right: 8px !important;
+}
+
+input[type="date"] {
+  padding-left: 10px !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: url("/img/forms/date.svg") center / contain no-repeat;
+  border: 0px;
+  width: 30px;
+  height: 30px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-tel__input {
+  border-top-right-radius: 50px !important;
+  border-bottom-right-radius: 50px !important;
+}
+
+.country-selector.has-value .country-selector__input {
+  border-top-left-radius: 50px !important;
+  border-bottom-left-radius: 50px !important;
+}
+
+.input-tel__input,
+.country-selector__input {
+  min-height: 48px !important;
+  height: 48px !important;
+}
+
+html[dir="rtl"] {
+  .vue-phone-number-input {
+    flex-direction: row-reverse !important;
+  }
+}
+
+.box-shadow-shape {
+  box-shadow:
+    0px 12px 32px rgba(112, 144, 176, 0.12),
+    0px -12px 32px rgba(112, 144, 176, 0.12);
+}
+
+.imageAnimate {
+  animation: translateY 1s ease-in-out infinite alternate;
+}
+
+.backgroundAnimate {
+  animation: backgroundAnimate 20s ease-in-out infinite alternate;
+}

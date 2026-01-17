@@ -1,0 +1,6 @@
+{
+  "nuxt.isNuxtApp": true,
+  "i18n-ally.localesPaths": ["lang"],
+  "i18next.i18nPaths": "e:/freelance/cashtics/lang",
+  "cSpell.words": ["axios"]
+}

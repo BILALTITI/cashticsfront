@@ -1,0 +1,25 @@
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($color: #000000, $alpha: 0.20);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba($color: #000000, $alpha: 0.20);
+}
+
+::selection{
+  background-color: var(--primary);
+  color: #fff;
+}
+
+*{
+  scroll-behavior: smooth;
+}
